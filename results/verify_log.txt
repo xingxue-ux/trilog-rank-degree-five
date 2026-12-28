@@ -1,0 +1,109 @@
+trilog-rank-degree-five verification
+python 3.13.7; mpmath 1.3.0
+
+== 1. n=2 sanity (reproduces the Li2 symbol-rank criterion) ==
+  rank ['1/3', '-1/3'] = 1 (expected 1): OK
+  rank ['1/5', '-1/5'] = 2 (expected 2): OK
+  rank ['1/2'] = 0 (expected 0): OK
+  rank ['1/2', '1/3', '1/5', '1/7'] = 3 (expected 3): OK
+  rank ['1/3', '1/5', '1/7', '1/11', '1/13'] = 5 (expected 5): OK
+  rank ['-1/3', '-1/5', '-1/7', '-1/11'] = 4 (expected 4): OK
+  T_2(q) equals the wedge symbol s(q) on samples: OK
+
+== 2. zero locus of T_n(q): T_n(q)=0 iff q in {0,1,-1,1/2,2} ==
+  test set: 4407 rationals a/b with |a|, b <= 60
+  n= 2: zeros = ['-1', '0', '1', '1/2', '2']: OK
+  n= 3: zeros = ['-1', '0', '1', '1/2', '2']: OK
+  n= 4: zeros = ['-1', '0', '1', '1/2', '2']: OK
+  n= 5: zeros = ['-1', '0', '1', '1/2', '2']: OK
+  n= 6: zeros = ['-1', '0', '1', '1/2', '2']: OK
+  n= 7: zeros = ['-1', '0', '1', '1/2', '2']: OK
+  n= 8: zeros = ['-1', '0', '1', '1/2', '2']: OK
+  n=10: zeros = ['-1', '0', '1', '1/2', '2']: OK
+  n=12: zeros = ['-1', '0', '1', '1/2', '2']: OK
+
+== 3. rank-drop census for T_3 = s_q (x) [q] ==
+  positive 0<q<1 (den<=60): 1101 candidates, 1100 nonzero tensors
+  proportional pairs among them: [['1/3', '1/9']]
+  classes (|num|, den <= 60) with more than 2 members:
+    -3, -1/3, 1/9, 1/3, 3, 9
+    -8, -2, -1/2, -1/8, 1/4, 4
+  class size distribution: {2: 2195, 6: 2}
+  all 2195 size-2 classes are inversion pairs {q,1/q}: OK
+  pairs in a common class not of the form {q,1/q}: 24
+    -8  ~  -2  (ratio T3 = 18)
+    -8  ~  -1/2  (ratio T3 = 18)
+    -8  ~  1/4  (ratio T3 = 9/2)
+    -8  ~  4  (ratio T3 = 9/2)
+    -3  ~  1/9  (ratio T3 = 1/6)
+    -3  ~  1/3  (ratio T3 = 2)
+    -3  ~  3  (ratio T3 = 2)
+    -3  ~  9  (ratio T3 = 1/6)
+    -2  ~  -1/8  (ratio T3 = 1/18)
+    -2  ~  1/4  (ratio T3 = 1/4)
+    -2  ~  4  (ratio T3 = 1/4)
+    -1/2  ~  -1/8  (ratio T3 = 1/18)
+    -1/2  ~  1/4  (ratio T3 = 1/4)
+    -1/2  ~  4  (ratio T3 = 1/4)
+    -1/3  ~  1/9  (ratio T3 = 1/6)
+    -1/3  ~  1/3  (ratio T3 = 2)
+    -1/3  ~  3  (ratio T3 = 2)
+    -1/3  ~  9  (ratio T3 = 1/6)
+    -1/8  ~  1/4  (ratio T3 = 9/2)
+    -1/8  ~  4  (ratio T3 = 9/2)
+    1/9  ~  1/3  (ratio T3 = 12)
+    1/9  ~  3  (ratio T3 = 12)
+    1/3  ~  9  (ratio T3 = 1/12)
+    3  ~  9  (ratio T3 = 1/12)
+
+  persistence in n (proportionality ratios relative to 1/3 or 4):
+    n= 2: ratios class[1/3]=[Fraction(-2, 1), Fraction(2, 1), Fraction(6, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(-6, 1)]; class[4]=[Fraction(3, 1), Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 1), Fraction(-1, 1), Fraction(1, 1)]: OK
+    n= 3: ratios class[1/3]=[Fraction(2, 1), Fraction(2, 1), Fraction(12, 1), Fraction(1, 1), Fraction(1, 1), Fraction(12, 1)]; class[4]=[Fraction(9, 2), Fraction(1, 4), Fraction(1, 4), Fraction(9, 2), Fraction(1, 1), Fraction(1, 1)]: OK
+    n= 4: ratios class[1/3]=[Fraction(-2, 1), Fraction(2, 1), Fraction(24, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(-24, 1)]; class[4]=[Fraction(27, 4), Fraction(1, 8), Fraction(-1, 8), Fraction(-27, 4), Fraction(-1, 1), Fraction(1, 1)]: OK
+    n= 5: ratios class[1/3]=all proportional; class[4]=all proportional: OK
+    n= 6: ratios class[1/3]=all proportional; class[4]=all proportional: OK
+    n= 8: ratios class[1/3]=all proportional; class[4]=all proportional: OK
+    n=10: ratios class[1/3]=all proportional; class[4]=all proportional: OK
+    n=12: ratios class[1/3]=all proportional; class[4]=all proportional: OK
+
+== 4. signed odd-prime families: rank = number of primes ==
+  primes used (12): [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]
+  n=2: all sign patterns rank 12: OK
+  n=3: all sign patterns rank 12: OK
+  n=4: all sign patterns rank 12: OK
+  n=5: all sign patterns rank 12: OK
+  n=6: all sign patterns rank 12: OK
+  n=8: all sign patterns rank 12: OK
+
+== 5. curated family ranks for n = 2..8 ==
+  {1/2}                              ranks: n=2:0, n=3:0, n=4:0, n=5:0, n=6:0, n=8:0
+  {2}                                ranks: n=2:0, n=3:0, n=4:0, n=5:0, n=6:0, n=8:0
+  {1/3, -1/3}                        ranks: n=2:1, n=3:1, n=4:1, n=5:1, n=6:1, n=8:1
+  {1/3, 1/9}                         ranks: n=2:1, n=3:1, n=4:1, n=5:1, n=6:1, n=8:1
+  {1/3, -1/3, 1/9}                   ranks: n=2:1, n=3:1, n=4:1, n=5:1, n=6:1, n=8:1
+  {3, -3, 9}                         ranks: n=2:1, n=3:1, n=4:1, n=5:1, n=6:1, n=8:1
+  {4, -2}                            ranks: n=2:1, n=3:1, n=4:1, n=5:1, n=6:1, n=8:1
+  {-8,-2,-1/2,-1/8,1/4,4}            ranks: n=2:1, n=3:1, n=4:1, n=5:1, n=6:1, n=8:1
+  {1/3, 2/3}                         ranks: n=2:1, n=3:2, n=4:2, n=5:2, n=6:2, n=8:2
+  {1/2, 1/3, 2/3}                    ranks: n=2:1, n=3:2, n=4:2, n=5:2, n=6:2, n=8:2
+  {1/3, 1/4}                         ranks: n=2:1, n=3:2, n=4:2, n=5:2, n=6:2, n=8:2
+  {1/5, -1/5}                        ranks: n=2:2, n=3:2, n=4:2, n=5:2, n=6:2, n=8:2
+  {1/3, 1/5, 1/7, 1/11, 1/13}        ranks: n=2:5, n=3:5, n=4:5, n=5:5, n=6:5, n=8:5
+  {-1/3,-1/5,-1/7,-1/11}             ranks: n=2:4, n=3:4, n=4:4, n=5:4, n=6:4, n=8:4
+  {1/2, 1/3, 1/5, 1/7}               ranks: n=2:3, n=3:3, n=4:3, n=5:3, n=6:3, n=8:3
+  {2, 3}                             ranks: n=2:1, n=3:1, n=4:1, n=5:1, n=6:1, n=8:1
+  {1/2, 3, 1/9}                      ranks: n=2:1, n=3:1, n=4:1, n=5:1, n=6:1, n=8:1
+
+== 6. numerical checks (mpmath, 130 dps; not proofs) ==
+  trilog duplication  Li3(x)+Li3(-x) = Li3(x^2)/4 :
+    x=0.333333: |diff| = 4.931e-132: OK
+    x=0.5: |diff| = 5.635e-132: OK
+    x=0.4: |diff| = 2.818e-132: OK
+    x=0.2: |diff| = 5.283e-133: OK
+  exact relation Li3(1/9) = 4 Li3(1/3) + 4 Li3(-1/3): |diff| = 1.972e-131: OK
+  PSLQ sanity (dps=130, maxcoeff=10^6; NOT a proof):
+    [1, Li3(1/2), Li3(1/3), Li3(1/5), Li3(1/7)]: no relation found
+    [1, Li3(1/3), Li3(1/5), Li3(1/7), Li3(1/11)]: no relation found
+    [1, Li3(1/2), Li3(1/4), Li3(1/5)]: no relation found
+
+ALL CHECKS PASSED
